@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue de Formation Continue 2025–2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1B2E42;
+    --gold: #C8952A;
+    --gold-light: #E8B84B;
+    --cream: #F8F4EE;
+    --white: #FFFFFF;
+    --text: #1a2535;
+    --muted: #6B7A8D;
+    --badge-oblig: #C0392B;
+    --badge-rs: #1A7340;
+    --badge-comp: #1A4F8A;
+    --border: #E0D9D0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .cover {
+    background: var(--navy);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,149,42,0.18) 0%, transparent 70%);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,149,42,0.12) 0%, transparent 70%);
+  }
+  .cover-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-left: 3px solid var(--gold);
+    padding-left: 16px;
+  }
+  .cover-main { z-index: 1; }
+  .cover-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    margin-bottom: 28px;
+    border-radius: 2px;
+  }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .cover-title span { color: var(--gold); }
+  .cover-subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    font-weight: 300;
+  }
+  .cover-sectors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
+  }
+  .cover-sector-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+  .cover-bottom {
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 28px;
+  }
+  .cover-year {
+    font-size: 72px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: rgba(200,149,42,0.2);
+    line-height: 1;
+  }
+  .cover-stats { text-align: right; }
+  .cover-stats .stat { margin-bottom: 8px; }
+  .cover-stats .stat-num {
+    font-size: 28px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .cover-stats .stat-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    display: block;
+  }
+
+  .intro {
+    background: white;
+    padding: 70px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .intro p { color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
+  .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .legend-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .legend-dot.oblig { background: var(--badge-oblig); }
+  .legend-dot.rs { background: var(--badge-rs); }
+  .legend-dot.comp { background: var(--badge-comp); }
+  .legend-dot.trans { background: var(--gold); }
+  .legend-text strong { display: block; font-size: 13px; margin-bottom: 4px; }
+  .legend-text span { font-size: 12px; color: var(--muted); }
+
+  .toc {
+    background: var(--navy);
+    color: white;
+    padding: 60px;
+  }
+  .toc h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 40px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .toc-icon { font-size: 22px; width: 36px; text-align: center; }
+  .toc-name { font-size: 13px; font-weight: 500; }
+
+  .domain {
+    border-bottom: 1px solid var(--border);
+  }
+  .domain-header {
+    padding: 50px 60px 36px;
+    background: white;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .domain-icon-box {
+    width: 64px; height: 64px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .domain-header-text .domain-num {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .domain-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .domain-header-text .domain-desc {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 600px;
+  }
+
+  .domain-body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    background: var(--cream);
+  }
+  .domain-col {
+    padding: 30px;
+    border-right: 1px solid var(--border);
+  }
+  .domain-col:last-child { border-right: none; }
+
+  .col-title {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid;
+  }
+  .col-title.oblig { color: var(--badge-oblig); border-color: var(--badge-oblig); }
+  .col-title.comp { color: var(--badge-comp); border-color: var(--badge-comp); }
+  .col-title.cert { color: var(--badge-rs); border-color: var(--badge-rs); }
+
+  .formation-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .formation-item:last-child { border-bottom: none; }
+  .formation-item .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .dot-oblig { background: var(--badge-oblig); }
+  .dot-comp { background: var(--badge-comp); }
+  .dot-rs { background: var(--badge-rs); }
+
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge-oblig { background: #FDECEA; color: var(--badge-oblig); }
+  .badge-rs { background: #E8F5EE; color: var(--badge-rs); }
+  .badge-loi { background: #FFF8E7; color: #B7770D; }
+
+  .note-box {
+    margin: 0 30px 30px;
+    background: #EFF4FB;
+    border-left: 3px solid var(--badge-comp);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    font-size: 12px;
+    color: #2C4A72;
+  }
+
+  .transversal {
+    background: var(--navy);
+    color: white;
+    padding: 60px;
+  }
+  .transversal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .transversal > p { color: rgba(255,255,255,0.6); margin-bottom: 36px; font-size: 14px; }
+  .trans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .trans-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .trans-card .tc-icon { font-size: 28px; margin-bottom: 12px; }
+  .trans-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .trans-card p { font-size: 12px; color: rgba(255,255,255,0.55); margin-bottom: 12px; }
+  .trans-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .trans-badge {
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-weight: 600;
+  }
+  .tb-oblig { background: rgba(192,57,43,0.3); color: #FF9F9F; }
+  .tb-rs { background: rgba(26,115,64,0.3); color: #6EE2A2; }
+  .tb-rec { background: rgba(200,149,42,0.3); color: var(--gold-light); }
+
+  .summary {
+    padding: 60px;
+    background: white;
+  }
+  .summary h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .summary > p { color: var(--muted); margin-bottom: 36px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead tr { background: var(--navy); color: white; }
+  thead th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:hover { background: var(--cream); }
+  tbody td { padding: 13px 16px; vertical-align: middle; }
+  tbody td:first-child { font-weight: 600; }
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 100px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .tag-oui { background: #E8F5EE; color: var(--badge-rs); }
+  .tag-non { background: #f0f0f0; color: #999; }
+  .tag-selon { background: #FFF8E7; color: #B7770D; }
+
+  .domain-divider {
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+  }
+
+  .footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 30px 60px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer span { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-logo">FormaPro · Catalogue Officiel</div>
+  <div class="cover-main">
+    <div class="cover-tag">Édition 2025 – 2026</div>
+    <h1 class="cover-title">Catalogue de<br><span>Formation</span><br>Continue</h1>
+    <p class="cover-subtitle">Formations obligatoires, certifiantes et de perfectionnement pour tous vos métiers — conformes Qualiopi et éligibles CPF.</p>
+    <div class="cover-sectors">
+      <span class="cover-sector-pill">🛍 Commerce</span>
+      <span class="cover-sector-pill">📊 Management</span>
+      <span class="cover-sector-pill">👥 Ressources Humaines</span>
+      <span class="cover-sector-pill">🤖 Intelligence Artificielle</span>
+      <span class="cover-sector-pill">💻 Bureautique</span>
+      <span class="cover-sector-pill">🌍 Langues</span>
+      <span class="cover-sector-pill">🧼 Hygiène & Propreté</span>
+      <span class="cover-sector-pill">🏗 Bâtiment</span>
+      <span class="cover-sector-pill">⚡ Électricité</span>
+      <span class="cover-sector-pill">🍽 Restauration</span>
+      <span class="cover-sector-pill">🏨 Hôtellerie</span>
+      <span class="cover-sector-pill">💅 Esthétique</span>
+      <span class="cover-sector-pill">👶 Petite Enfance</span>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-year">2025</div>
+    <div class="cover-stats">
+      <div class="stat"><span class="stat-num">13</span><span class="stat-label">Domaines de formation</span></div>
+      <div class="stat"><span class="stat-num">80+</span><span class="stat-label">Formations disponibles</span></div>
+      <div class="stat"><span class="stat-num">CPF</span><span class="stat-label">Éligible & finançable</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <div class="intro-grid">
+    <div>
+      <div class="section-label">Notre engagement</div>
+      <h2>Des formations pensées pour vos besoins réels</h2>
+      <p>Ce catalogue vous présente l'ensemble de notre offre de formation continue, structurée pour répondre aux exigences réglementaires de chaque secteur et aux ambitions de développement de vos équipes.</p>
+      <p>Chaque parcours intègre les dernières évolutions légales, les certifications reconnues par France Compétences (RS / RNCP), et une pédagogie active adaptée aux professionnels en activité.</p>
+      <p style="font-size:12px; color: var(--muted); margin-top:20px;">📌 Conformité Qualiopi &nbsp;·&nbsp; Éligibilité CPF &nbsp;·&nbsp; Financement OPCO &nbsp;·&nbsp; Présentiel, distanciel et hybride</p>
+    </div>
+    <div>
+      <div class="section-label">Comment lire ce catalogue</div>
+      <div class="legend-grid">
+        <div class="legend-item">
+          <div class="legend-dot oblig"></div>
+          <div class="legend-text">
+            <strong>Formation obligatoire</strong>
+            <span>Imposée par la loi ou la réglementation du secteur</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot rs"></div>
+          <div class="legend-text">
+            <strong>Certification RS</strong>
+            <span>Enregistrée au Répertoire Spécifique — France Compétences</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot comp"></div>
+          <div class="legend-text">
+            <strong>Perfectionnement</strong>
+            <span>Montée en compétences et développement professionnel</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot trans"></div>
+          <div class="legend-text">
+            <strong>Transversal</strong>
+            <span>Applicable à l'ensemble des secteurs d'activité</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABLE DES MATIÈRES -->
+<div class="toc">
+  <h2>Sommaire</h2>
+  <div class="toc-grid">
+    <div class="toc-item"><span class="toc-icon">🛍</span><span class="toc-name">Commerce & Relation Client</span></div>
+    <div class="toc-item"><span class="toc-icon">📊</span><span class="toc-name">Management & Leadership</span></div>
+    <div class="toc-item"><span class="toc-icon">👥</span><span class="toc-name">Ressources Humaines</span></div>
+    <div class="toc-item"><span class="toc-icon">🤖</span><span class="toc-name">Intelligence Artificielle</span></div>
+    <div class="toc-item"><span class="toc-icon">💻</span><span class="toc-name">Bureautique & Digital</span></div>
+    <div class="toc-item"><span class="toc-icon">🌍</span><span class="toc-name">Langues Étrangères</span></div>
+    <div class="toc-item"><span class="toc-icon">🧼</span><span class="toc-name">Hygiène & Propreté</span></div>
+    <div class="toc-item"><span class="toc-icon">🏗</span><span class="toc-name">Bâtiment & Travaux Publics</span></div>
+    <div class="toc-item"><span class="toc-icon">⚡</span><span class="toc-name">Électricité</span></div>
+    <div class="toc-item"><span class="toc-icon">🍽</span><span class="toc-name">Restauration</span></div>
+    <div class="toc-item"><span class="toc-icon">🏨</span><span class="toc-name">Hôtellerie & Tourisme</span></div>
+    <div class="toc-item"><span class="toc-icon">💅</span><span class="toc-name">Esthétique & Bien-être</span></div>
+    <div class="toc-item"><span class="toc-icon">👶</span><span class="toc-name">Petite Enfance</span></div>
+    <div class="toc-item"><span class="toc-icon">🔄</span><span class="toc-name">Formations Transversales</span></div>
+    <div class="toc-item"><span class="toc-icon">📋</span><span class="toc-name">Tableau récapitulatif</span></div>
+  </div>
+</div>
+
+<!-- DOMAINES -->
+
+<!-- 1. COMMERCE -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#FFF3E0;">🛍</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 01</div>
+      <h2>Commerce & Relation Client</h2>
+      <p class="domain-desc">Développer la performance commerciale, fidéliser la clientèle et maîtriser les obligations légales liées à la vente et à la protection des données.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>RGPD — Protection des données clients <span class="badge badge-loi">Règl. UE 2016/679</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Sécurité des encaissements et prévention de la fraude</div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Lutte contre le blanchiment (LCB-FT) <span class="badge badge-loi">Selon activité</span></div></div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Techniques de vente et closing</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Relation client et fidélisation</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Merchandising et mise en rayon</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Gestion des réclamations et litiges</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Vente digitale et omnicanal</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Négociation commerciale avancée</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Conseiller de vente <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Relation client à distance <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Techniques de négociation commerciale <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. MANAGEMENT -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#E8F0FE;">📊</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 02</div>
+      <h2>Management & Leadership</h2>
+      <p class="domain-desc">Piloter efficacement une équipe, prévenir les risques psychosociaux et développer une posture managériale adaptée aux enjeux actuels.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Prévention des risques psychosociaux (RPS) <span class="badge badge-loi">Art. L4121-1</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Lutte contre le harcèlement moral et sexuel <span class="badge badge-loi">Loi Travail</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Santé et sécurité au travail pour managers</div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Non-discrimination et égalité professionnelle</div></div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Leadership et posture managériale</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Gestion des conflits et médiation</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Management à distance et hybride</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Conduite du changement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Gestion de la performance et entretiens</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Cohésion et animation d'équipe</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Management d'équipe opérationnelle <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Leadership et management <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Gestion de projet <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. RH -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#FCE4EC;">👥</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 03</div>
+      <h2>Ressources Humaines</h2>
+      <p class="domain-desc">Structurer et sécuriser les pratiques RH : recrutement, gestion des compétences, droit du travail et qualité de vie au travail.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Droit du travail — mises à jour annuelles <span class="badge badge-loi">Code du travail</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Non-discrimination à l'embauche <span class="badge badge-loi">Art. L1132-1</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>RGPD appliqué aux RH (données salariés)</div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Entretien professionnel <span class="badge badge-loi">Obligation employeur</span></div></div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Techniques de recrutement et sourcing</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Marque employeur et attractivité</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>GPEC — Gestion prévisionnelle des emplois</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Qualité de vie au travail (QVT)</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Paie et administration du personnel</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Chargé(e) de recrutement <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Gestion des ressources humaines <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Prévention RPS / QVT <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. IA -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#EDE7F6;">🤖</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 04</div>
+      <h2>Intelligence Artificielle & Transformation Digitale</h2>
+      <p class="domain-desc">Comprendre, utiliser et intégrer l'IA dans les pratiques professionnelles — de l'initiation aux usages avancés par métier.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item"><span class="dot dot-oblig"></span>Sensibilisation RGPD et usage de l'IA en entreprise</div>
+      <div class="formation-item" style="padding:12px 0; color:var(--muted); font-style:italic; font-size:12px;">Aucune obligation légale spécifique à ce jour — évolution attendue avec l'AI Act européen (2025-2026).</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Initiation à l'IA — comprendre sans coder</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Prompt engineering — tirer le meilleur de l'IA</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Automatisation des tâches répétitives</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>IA appliquée aux métiers (RH, commerce, admin…)</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Enjeux éthiques et légaux de l'IA</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Introduction à la data et aux indicateurs</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>IA appliquée en entreprise <span class="badge badge-rs">RS en cours d'enregistrement</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Data & Intelligence Artificielle <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Transformation digitale des organisations <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+  <div class="note-box">💡 <strong>Domaine en forte croissance :</strong> les formations IA figurent parmi les plus demandées en 2025. Fort potentiel CPF et OPCO. À combiner idéalement avec Bureautique et Management.</div>
+</div>
+
+<!-- 5. BUREAUTIQUE -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#E0F2F1;">💻</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 05</div>
+      <h2>Bureautique & Outils Digitaux</h2>
+      <p class="domain-desc">Maîtriser les outils informatiques du quotidien et les plateformes collaboratives pour gagner en productivité et en autonomie numérique.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item" style="padding:12px 0; color:var(--muted); font-style:italic; font-size:12px;">Aucune formation bureautique n'est imposée réglementairement. Le RGPD s'applique aux utilisateurs de données personnelles.</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Excel — Niveaux débutant, intermédiaire, avancé</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Word et PowerPoint professionnels</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Outlook et gestion du temps numérique</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Microsoft Teams et SharePoint</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Google Workspace (Docs, Sheets, Drive)</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Tableaux de bord et reporting</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>TOSA Excel / Word / PowerPoint <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>ICDL — Certification internationale bureautique <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>TOSA Digital — outils collaboratifs <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. LANGUES -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#E8F5E9;">🌍</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 06</div>
+      <h2>Langues Étrangères</h2>
+      <p class="domain-desc">Développer les compétences linguistiques en contexte professionnel — à l'écrit, à l'oral et en environnement international.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item" style="padding:12px 0; color:var(--muted); font-style:italic; font-size:12px;">Aucune obligation légale générale. Peut être contractuellement imposée dans certains secteurs (aviation, maritime, hôtellerie internationale, relations consulaires).</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Anglais professionnel — tous niveaux</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Anglais métier (hôtellerie, commerce, technique…)</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Espagnol professionnel</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Communication orale et prise de parole en anglais</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Préparation aux certifications linguistiques</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Autres langues sur demande</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>TOEIC Listening & Reading <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>TOEIC Speaking & Writing <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>LINGUASKILL — Cambridge Assessment <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>BRIGHT Language <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. HYGIÈNE -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#F1F8E9;">🧼</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 07</div>
+      <h2>Hygiène, Propreté & Sécurité</h2>
+      <p class="domain-desc">Garantir des environnements de travail conformes aux normes sanitaires et prévenir les risques liés aux produits chimiques et aux postures professionnelles.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Protocoles d'hygiène et de sécurité <span class="badge badge-loi">Code du travail</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Utilisation des produits chimiques (FDS) <span class="badge badge-loi">Règl. REACH</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Gestes et postures — prévention TMS</div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Prévention des risques professionnels</div></div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Techniques de nettoyage et désinfection</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Organisation du travail et optimisation des tournées</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Gestion des déchets et écoresponsabilité</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Propreté en milieu hospitalier</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Relation client dans les services de propreté</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Agent de service hospitalier <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Hygiène et propreté en entreprise <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Prévention des risques TMS <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. BÂTIMENT -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#FBE9E7;">🏗</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 08</div>
+      <h2>Bâtiment & Travaux Publics</h2>
+      <p class="domain-desc">Formations réglementaires et techniques pour les professionnels du BTP — sécurité chantier, habilitations et perfectionnement métier.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>AIPR — Autorisation d'intervention à proximité des réseaux <span class="badge badge-loi">Décret 2012</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Travail en hauteur et port du harnais</div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>SST — Sauveteur Secouriste du Travail <span class="badge badge-loi">Recommandation INRS</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>PPSPS et plan de prévention chantier</div></div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Lecture de plans et métrés</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Conduite de chantier et coordination</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Rénovation énergétique — RGE</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>BIM — Maquette numérique</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Marchés publics et devis travaux</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Chef de chantier BTP <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Conducteur de travaux <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Rénovation énergétique RGE <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 9. ÉLECTRICITÉ -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#FFFDE7;">⚡</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 09</div>
+      <h2>Électricité</h2>
+      <p class="domain-desc">Habilitations électriques réglementaires et formations métier pour les électriciens, techniciens et toute personne travaillant à proximité d'installations électriques.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Habilitation électrique B0/H0 (non-électriciens) <span class="badge badge-loi">NF C 18-510</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Habilitation électrique B1/B2/BR/BC <span class="badge badge-loi">NF C 18-510</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Habilitation haute tension HT</div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Recyclage habilitation (tous 3 ans)</div></div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Installations photovoltaïques</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Domotique et bâtiment intelligent</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Bornes IRVE — recharge véhicules électriques</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Maintenance des tableaux électriques</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Électricien du bâtiment <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Installation IRVE <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Technicien en énergie renouvelable <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 10. RESTAURATION -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#FCE4EC;">🍽</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 10</div>
+      <h2>Restauration</h2>
+      <p class="domain-desc">Garantir la conformité sanitaire, développer les savoir-faire culinaires et améliorer la gestion des établissements de restauration.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>HACCP — Hygiène alimentaire <span class="badge badge-loi">Règl. CE 852/2004</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Permis d'exploitation <span class="badge badge-loi">Art. L3332-1-1</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Formation à la vente d'alcool (responsabilité)</div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Allergènes alimentaires <span class="badge badge-loi">Règl. UE 1169/2011</span></div></div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Techniques culinaires et gastronomie</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Gestion des coûts et food cost</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Management en restauration</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Service en salle et œnologie</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Cuisine végétale et tendances alimentaires</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Hygiène alimentaire HACCP <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Responsable de restaurant <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Cuisinier / Chef de partie <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 11. HÔTELLERIE -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#E8EAF6;">🏨</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 11</div>
+      <h2>Hôtellerie & Tourisme</h2>
+      <p class="domain-desc">Développer l'excellence de l'accueil, maîtriser les outils de gestion hôtelière et les obligations légales du secteur.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Sécurité incendie ERP <span class="badge badge-loi">Arrêté 25/06/1980</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Formation RGPD (données clients)</div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Permis d'exploitation (si bar/restaurant)</div></div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Accueil et relation client haut de gamme</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Revenue management et yield</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Logiciels PMS (Fidelio, Opera…)</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Gestion des OTA et e-réputation</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Anglais hôtelier</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Réceptionniste en hôtellerie <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Gouvernant(e) d'hôtel <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Revenue Manager <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 12. ESTHÉTIQUE -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#FCE4EC;">💅</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 12</div>
+      <h2>Esthétique & Bien-être</h2>
+      <p class="domain-desc">Réglementations sanitaires du secteur, techniques esthétiques avancées et gestion de l'institut pour les professionnels de beauté et de bien-être.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Hygiène et asepsie en institut <span class="badge badge-loi">Arrêté 06/01/1962</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Utilisation des appareils esthétiques (conformité)</div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Sensibilisation aux produits cosmétiques (Règl. UE)</div></div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Techniques de soins du visage avancées</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Épilation et soins du corps</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Extensions de cils et nail art</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Gestion et développement d'un institut</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Vente additionnelle en institut</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Esthéticien(ne) cosmétologue <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Conseiller(ère) en image <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Praticien(ne) bien-être <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 13. PETITE ENFANCE -->
+<div class="domain">
+  <div class="domain-divider"></div>
+  <div class="domain-header">
+    <div class="domain-icon-box" style="background:#E8F5E9;">👶</div>
+    <div class="domain-header-text">
+      <div class="domain-num">Domaine 13</div>
+      <h2>Petite Enfance</h2>
+      <p class="domain-desc">Accompagner le développement de l'enfant, garantir sa sécurité et répondre aux obligations réglementaires des structures d'accueil.</p>
+    </div>
+  </div>
+  <div class="domain-body">
+    <div class="domain-col">
+      <div class="col-title oblig">⚖ Formations obligatoires</div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Premiers secours nourrisson (PSC1 adapté) <span class="badge badge-loi">Décret 2021-1131</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Protection de l'enfance — signalement</div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Hygiène et sécurité en crèche <span class="badge badge-loi">Code de la santé</span></div></div>
+      <div class="formation-item"><span class="dot dot-oblig"></span><div>Formation HACCP (cuisines de crèche)</div></div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title comp">📚 Parcours de perfectionnement</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Éveil et développement de l'enfant 0-3 ans</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Gestion des comportements difficiles</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Communication avec les familles</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Accueil d'enfants en situation de handicap</div>
+      <div class="formation-item"><span class="dot dot-comp"></span>Management d'une structure petite enfance</div>
+    </div>
+    <div class="domain-col">
+      <div class="col-title cert">🏅 Certifications RS</div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Auxiliaire de puériculture <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Responsable de structure petite enfance <span class="badge badge-rs">RS · CPF</span></div></div>
+      <div class="formation-item"><span class="dot dot-rs"></span><div>Accompagnant éducatif petite enfance <span class="badge badge-rs">RS · CPF</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FORMATIONS TRANSVERSALES -->
+<div class="transversal">
+  <div class="section-label" style="color:var(--gold-light);">Tous secteurs</div>
+  <h2>Formations Transversales</h2>
+  <p>Ces formations s'appliquent à l'ensemble des métiers et secteurs. Elles constituent le socle commun de toute politique de formation en entreprise.</p>
+  <div class="trans-grid">
+    <div class="trans-card">
+      <div class="tc-icon">🚨</div>
+      <h4>Sauveteur Secouriste du Travail (SST)</h4>
+      <p>Initiation et recyclage. Recommandé pour toutes les entreprises dès 1 salarié.</p>
+      <div class="trans-badges">
+        <span class="trans-badge tb-oblig">Recommandé</span>
+        <span class="trans-badge tb-rs">RS · CPF</span>
+      </div>
+    </div>
+    <div class="trans-card">
+      <div class="tc-icon">🔐</div>
+      <h4>RGPD — Protection des données</h4>
+      <p>Sensibilisation obligatoire pour tous les collaborateurs traitant des données personnelles.</p>
+      <div class="trans-badges">
+        <span class="trans-badge tb-oblig">Obligatoire</span>
+        <span class="trans-badge tb-rs">RS · CPF</span>
+      </div>
+    </div>
+    <div class="trans-card">
+      <div class="tc-icon">♿</div>
+      <h4>Handicap et inclusion en entreprise</h4>
+      <p>Sensibilisation à l'obligation d'emploi des travailleurs handicapés (OETH).</p>
+      <div class="trans-badges">
+        <span class="trans-badge tb-oblig">Obligatoire</span>
+        <span class="trans-badge tb-rec">Recommandé</span>
+      </div>
+    </div>
+    <div class="trans-card">
+      <div class="tc-icon">🌱</div>
+      <h4>RSE & Développement durable</h4>
+      <p>Intégrer les enjeux environnementaux et sociaux dans les pratiques professionnelles.</p>
+      <div class="trans-badges">
+        <span class="trans-badge tb-rec">Recommandé</span>
+        <span class="trans-badge tb-rs">RS · CPF</span>
+      </div>
+    </div>
+    <div class="trans-card">
+      <div class="tc-icon">🧠</div>
+      <h4>Gestion du stress et bien-être</h4>
+      <p>Prévention de l'épuisement professionnel et outils de régulation émotionnelle.</p>
+      <div class="trans-badges">
+        <span class="trans-badge tb-rec">Recommandé</span>
+        <span class="trans-badge tb-rs">RS · CPF</span>
+      </div>
+    </div>
+    <div class="trans-card">
+      <div class="tc-icon">📣</div>
+      <h4>Communication professionnelle</h4>
+      <p>Prise de parole, communication écrite, assertivité et gestion des situations difficiles.</p>
+      <div class="trans-badges">
+        <span class="trans-badge tb-rec">Recommandé</span>
+        <span class="trans-badge tb-rs">RS · CPF</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABLEAU RÉCAPITULATIF -->
+<div class="summary">
+  <div class="section-label">Vue d'ensemble</div>
+  <h2>Tableau récapitulatif</h2>
+  <p>Synthèse des domaines, obligations légales, certifications RS et éligibilité CPF.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Domaine</th>
+        <th>Formations obligatoires</th>
+        <th>Certifications RS</th>
+        <th>Éligible CPF</th>
+        <th>Financement OPCO</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>🛍 Commerce & Relation Client</td><td>RGPD, LCB-FT, Encaissements</td><td>Conseiller de vente, Négociation</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-oui">✓ Oui</span></td></tr>
+      <tr><td>📊 Management & Leadership</td><td>RPS, Harcèlement, SST</td><td>Management d'équipe, Leadership</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-oui">✓ Oui</span></td></tr>
+      <tr><td>👥 Ressources Humaines</td><td>Droit du travail, Entretiens, RGPD</td><td>Recrutement, GRH, QVT</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-oui">✓ Oui</span></td></tr>
+      <tr><td>🤖 Intelligence Artificielle</td><td>RGPD & IA (en développement)</td><td>Data & IA, Transfo digitale</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-oui">✓ Oui</span></td></tr>
+      <tr><td>💻 Bureautique & Digital</td><td>—</td><td>TOSA, ICDL</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-oui">✓ Oui</span></td></tr>
+      <tr><td>🌍 Langues Étrangères</td><td>Selon secteur</td><td>TOEIC, Linguaskill, Bright</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-selon">Selon OPCO</span></td></tr>
+      <tr><td>🧼 Hygiène & Propreté</td><td>REACH, TMS, Risques pro</td><td>Propreté, TMS prévention</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-oui">✓ Oui</span></td></tr>
+      <tr><td>🏗 Bâtiment & TP</td><td>AIPR, Travail en hauteur, SST</td><td>Chef de chantier, RGE</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-oui">✓ Oui</span></td></tr>
+      <tr><td>⚡ Électricité</td><td>Habilitations NF C 18-510</td><td>Électricien, IRVE</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-oui">✓ Oui</span></td></tr>
+      <tr><td>🍽 Restauration</td><td>HACCP, Permis d'exploitation</td><td>HACCP, Cuisinier, Responsable</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-oui">✓ Oui</span></td></tr>
+      <tr><td>🏨 Hôtellerie & Tourisme</td><td>Sécurité incendie ERP, RGPD</td><td>Réceptionniste, Revenue Manager</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-oui">✓ Oui</span></td></tr>
+      <tr><td>💅 Esthétique & Bien-être</td><td>Hygiène & asepsie</td><td>Esthéticienne, Bien-être</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-selon">Selon OPCO</span></td></tr>
+      <tr><td>👶 Petite Enfance</td><td>PSC1, Protection enfance, HACCP</td><td>Auxiliaire, AEPE</td><td><span class="tag tag-oui">✓ Oui</span></td><td><span class="tag tag-oui">✓ Oui</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>© 2025 FormaPro — Catalogue Formation Continue 2025–2026. Sous réserve de modifications réglementaires.</div>
+  <span>FormaPro</span>
+  <div>Qualiopi · CPF · OPCO · Distanciel & Présentiel</div>
+</div>
+
+</body>
+</html>
